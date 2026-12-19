@@ -1,0 +1,25 @@
+{
+  // Adversarial fixture: zero weight, dangling node ref, duplicate beam, zero-length beam, self-loop
+  "adversarial_broken_graph": {
+    "slotType": "verifier_test",
+    "nodes": [
+      ["id", "posX", "posY", "posZ"],
+      {"nodeWeight": 5.0},
+      ["a1", 0.0, 0.0, 0.0],
+      ["a2", 0.5, 0.0, 0.0],
+      ["z1", 1.0, 0.0, 0.0],
+      ["z2", 1.0, 0.0, 0.0],
+      {"nodeWeight": 0.0},
+      ["w_zero", 0.0, 0.5, 0.0],
+    ],
+    "beams": [
+      ["id1:", "id2:"],
+      {"beamSpring": 1000000, "beamDamp": 100, "beamDeform": 30000, "beamStrength": "FLT_MAX"},
+      ["a1", "a2"],
+      ["a2", "a1"],
+      ["z1", "z2"],
+      ["a1", "ghost_node"],
+      ["a1", "a1"],
+    ],
+  },
+}

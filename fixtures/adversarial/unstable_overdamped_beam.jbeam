@@ -1,0 +1,17 @@
+{
+  // Adversarial fixture: moderate stiffness but excessive explicit damping (dt * c / m_eff >= 2)
+  "adversarial_overdamped_beam": {
+    "slotType": "verifier_test",
+    "nodes": [
+      ["id", "posX", "posY", "posZ"],
+      {"nodeWeight": 2.0},
+      ["d1", 0.0, 0.0, 0.0],
+      ["d2", 0.4, 0.0, 0.0],
+    ],
+    "beams": [
+      ["id1:", "id2:"],
+      {"beamSpring": 500000, "beamDamp": 4800, "beamDeform": 25000, "beamStrength": "FLT_MAX"},
+      ["d1", "d2"],
+    ],
+  },
+}

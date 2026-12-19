@@ -1,0 +1,128 @@
+{
+  /*
+   * Valid front double-wishbone suspension fixture following BeamNG/BeamNGpy
+   * template_car_doublewishbone_F.jbeam conventions (2000 Hz explicit solver).
+   */
+  "verifier_doublewishbone_F": {
+    "information": {
+      "authors": "Zuhal Karadavut",
+      "name": "Reference Double Wishbone Front Suspension",
+      "value": 150,
+    },
+    "slotType": "verifier_suspension_F",
+    "nodes": [
+      ["id", "posX", "posY", "posZ"],
+      {"collision": true},
+      {"selfCollision": false},
+      {"nodeMaterial": "|NM_METAL"},
+      {"frictionCoef": 0.5},
+
+      // Hub mounting points (9.0 kg per hub node)
+      {"nodeWeight": 9.0},
+      {"group": ["hub_F", "lowerarm_F", "shockbottom_F"]},
+      ["fh1r", -0.61, -0.0125, -0.125],
+      ["fh1l",  0.61, -0.0125, -0.125],
+
+      {"group": ["hub_F", "upperarm_F"]},
+      ["fh2r", -0.56,  0.0125,  0.125],
+      ["fh2l",  0.56,  0.0125,  0.125],
+
+      {"group": "tierod_F"},
+      ["fh3r", -0.565, 0.16, -0.088],
+      ["fh3l",  0.565, 0.16, -0.088],
+
+      {"group": "brakearm_F"},
+      ["fh5r", -0.63, -0.14, 0.0],
+      ["fh5l",  0.63, -0.14, 0.0],
+
+      // Subframe and shock tower nodes (8.0 kg per node)
+      {"nodeWeight": 8.0},
+      {"group": ["subframe_F", "lowerarm_F"]},
+      ["fx1r", -0.30, -0.20, -0.10],
+      ["fx1l",  0.30, -0.20, -0.10],
+      ["fx2r", -0.30,  0.20, -0.10, {"tag": "rideheight_FR"}],
+      ["fx2l",  0.30,  0.20, -0.10, {"tag": "rideheight_FL"}],
+
+      {"group": ["subframe_F", "upperarm_F"]},
+      ["fx3r", -0.30, -0.20,  0.10],
+      ["fx3l",  0.30, -0.20,  0.10],
+      ["fx4r", -0.30,  0.20,  0.10],
+      ["fx4l",  0.30,  0.20,  0.10],
+
+      {"group": ["subframe_F", "shocktop_F"]},
+      ["fs1r", -0.45,  0.00,  0.305],
+      ["fs1l",  0.45,  0.00,  0.305],
+      {"group": ""},
+    ],
+    "beams": [
+      ["id1:", "id2:"],
+      {"beamPrecompression": 1, "beamType": "|NORMAL"},
+      {"beamSpring": 5500000, "beamDamp": 120},
+      {"beamDeform": 51000, "beamStrength": "FLT_MAX"},
+
+      // Rigid hub tetrahedra
+      ["fh1r", "fh2r"],
+      ["fh1l", "fh2l"],
+      ["fh1r", "fh3r"],
+      ["fh1l", "fh3l"],
+      ["fh2r", "fh3r"],
+      ["fh2l", "fh3l"],
+      ["fh1r", "fh5r"],
+      ["fh1l", "fh5l"],
+      ["fh2r", "fh5r"],
+      ["fh2l", "fh5l"],
+      ["fh3r", "fh5r"],
+      ["fh3l", "fh5l"],
+
+      // Optional cross-part axle beams (nodes live in wheel part)
+      {"breakGroup": "wheel_FR", "optional": true},
+      ["fh1r", "fw1r", {"name": "axle_FR"}],
+      {"breakGroup": "wheel_FL"},
+      ["fh1l", "fw1l", {"name": "axle_FL"}],
+      {"optional": false, "breakGroup": ""},
+
+      // Upper and lower wishbone arms
+      {"beamSpring": 7500000, "beamDamp": 1200, "beamStrength": 351000},
+      {"beamPrecompression": 0.993},
+      ["fh2r", "fx3r", {"dampCutoffHz": 500}],
+      ["fh2r", "fx4r", {"dampCutoffHz": 500}],
+      ["fh2l", "fx3l", {"dampCutoffHz": 500}],
+      ["fh2l", "fx4l", {"dampCutoffHz": 500}],
+      {"beamPrecompression": 1},
+      ["fx1r", "fh1r", {"dampCutoffHz": 500}],
+      ["fx2r", "fh1r", {"dampCutoffHz": 500}],
+      ["fx1l", "fh1l", {"dampCutoffHz": 500}],
+      ["fx2l", "fh1l", {"dampCutoffHz": 500}],
+
+      // Subframe box
+      {"beamSpring": 4500000, "beamDamp": 200},
+      ["fx3l", "fx1l"],
+      ["fx4l", "fx2l"],
+      ["fx3r", "fx1r"],
+      ["fx4r", "fx2r"],
+      ["fx1l", "fx2l"],
+      ["fx3l", "fx4l"],
+      ["fx1r", "fx2r"],
+      ["fx3r", "fx4r"],
+      ["fx1l", "fx1r"],
+      ["fx3l", "fx3r"],
+      ["fx2l", "fx2r"],
+      ["fx4l", "fx4r"],
+
+      // Shock tower bracing
+      {"beamSpring": 3500000, "beamDamp": 180},
+      ["fx3l", "fs1l"],
+      ["fx4l", "fs1l"],
+      ["fx3r", "fs1r"],
+      ["fx4r", "fs1r"],
+      ["fs1r", "fs1l"],
+
+      // Bounded wheel bump-stop limiter
+      {"beamType": "|BOUNDED", "beamLongBound": 0.35, "beamShortBound": 0.25},
+      {"beamSpring": 0, "beamDamp": 0, "beamLimitSpring": 2000000, "beamLimitDamp": 220},
+      ["fh1r", "fs1r"],
+      ["fh1l", "fs1l"],
+      {"beamType": "|NORMAL"},
+    ],
+  },
+}

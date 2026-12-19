@@ -1,0 +1,37 @@
+{
+  /*
+   * Adversarial fixture: multi-beam nodal Gershgorin stiffness overload.
+   * Each of the 8 beams looks safe pairwise (omega_n * dt = 0.787 < 2.0),
+   * but all 8 meet on one light hub node (hub0, nodeWeight = 2.0 kg),
+   * pushing both the nodal Gershgorin bound and the exact 3D modal frequency above 2.0.
+   */
+  "adversarial_hub_gershgorin": {
+    "slotType": "verifier_test",
+    "nodes": [
+      ["id", "posX", "posY", "posZ"],
+      {"nodeWeight": 2.0},
+      ["hub0", 0.0, 0.0, 0.0],
+      {"nodeWeight": 20.0},
+      ["r0", -0.50, -0.12, -0.05],
+      ["r1", -0.50,  0.12, -0.05],
+      ["r2", -0.50, -0.12,  0.05],
+      ["r3", -0.50,  0.12,  0.05],
+      ["r4",  0.50, -0.12, -0.05],
+      ["r5",  0.50,  0.12, -0.05],
+      ["r6",  0.50, -0.12,  0.05],
+      ["r7",  0.50,  0.12,  0.05],
+    ],
+    "beams": [
+      ["id1:", "id2:"],
+      {"beamSpring": 4500000, "beamDamp": 100, "beamDeform": 50000, "beamStrength": "FLT_MAX"},
+      ["hub0", "r0"],
+      ["hub0", "r1"],
+      ["hub0", "r2"],
+      ["hub0", "r3"],
+      ["hub0", "r4"],
+      ["hub0", "r5"],
+      ["hub0", "r6"],
+      ["hub0", "r7"],
+    ],
+  },
+}

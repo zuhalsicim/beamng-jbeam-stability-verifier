@@ -1,0 +1,18 @@
+{
+  // Adversarial fixture: lightweight node with excessively stiff beam (omega_n * dt >= 2)
+  "adversarial_stiff_beam": {
+    "slotType": "verifier_test",
+    "nodes": [
+      ["id", "posX", "posY", "posZ"],
+      {"nodeWeight": 8.0},
+      ["f_base", 0.0, 0.0, 0.0],
+      {"nodeWeight": 0.4},
+      ["b_light", 0.35, 0.0, 0.0],
+    ],
+    "beams": [
+      ["id1:", "id2:"],
+      {"beamSpring": 12000000, "beamDamp": 50, "beamDeform": 40000, "beamStrength": "FLT_MAX"},
+      ["f_base", "b_light"],
+    ],
+  },
+}
