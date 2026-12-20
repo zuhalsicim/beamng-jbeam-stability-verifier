@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "beamng-jbeam-stability-verifier"
-version = "0.1.0"
+version = "1.0.0"
 description = "2000 Hz explicit spring-damper stability verifier for BeamNG JBeam meshes and force-feedback telemetry diagnostics."
 readme = "README.md"
 license = "MIT"
@@ -14,7 +14,7 @@ authors = [
 ]
 keywords = ["beamng", "jbeam", "soft-body-physics", "numerical-stability", "force-feedback", "telemetry"]
 classifiers = [
-  "Development Status :: 4 - Beta",
+  "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
   "Intended Audience :: Science/Research",
   "License :: OSI Approved :: MIT License",
@@ -36,6 +36,11 @@ dev = [
 
 [project.scripts]
 jbeam-verify = "beamng_jbeam_verifier.cli:main"
+
+[project.urls]
+Homepage = "https://zuhalsicimkaradavut.com"
+Repository = "https://github.com/zuhalsicim/beamng-jbeam-stability-verifier"
+Issues = "https://github.com/zuhalsicim/beamng-jbeam-stability-verifier/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/beamng_jbeam_verifier"]
