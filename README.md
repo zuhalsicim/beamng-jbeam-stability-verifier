@@ -4,6 +4,14 @@ A standalone Python and NumPy verifier for BeamNG JBeam node-beam structures and
 
 BeamNG integrates soft-body vehicle meshes explicitly at 2000 Hz (`dt = 0.0005 s`). A JBeam part can look fine geometrically and still blow up on spawn when a stiff beam meets a light node, when explicit damping overshoots velocity in one step, or when several stiff links meet on one hub node. On the driving side, force-feedback pipelines can silently clip mid-corner torque, rattle at high frequency, or inject single-tick torque spikes. This repository implements deterministic checks for both failure modes with zero game-binary or GPU requirements.
 
+## Quickstart
+
+```bash
+pip install -e ".[dev]"
+pytest -v
+jbeam-verify audit --jbeam fixtures/valid_double_wishbone_front.jbeam --ffb fixtures/clean_ffb_lap.json
+```
+
 ## Upstream BeamNG Conventions Referenced
 
 Parser rules and telemetry field semantics follow the inspected upstream BeamNG repositories:
@@ -87,3 +95,12 @@ ruff format --check src tests
 mypy --strict src tests
 pytest -v
 ```
+
+## Scope and Limits
+
+- Evaluates linearized rest-pose 2000 Hz explicit spring-damper stability (pairwise Verlet, damping, coupled Jury, nodal Gershgorin, and 3D assembled stiffness eigenvalues) and offline JSON/CSV steering force-feedback telemetry diagnostics.
+- Nonlinear large-deformation buckling, triangle aerodynamic pressure forces, internal engine/drivetrain Lua controllers, and live contact penalty stiffness during high-speed collisions depend on runtime vehicle state inside the BeamNG physics engine and are not simulated here.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
