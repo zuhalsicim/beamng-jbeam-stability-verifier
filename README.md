@@ -1,3 +1,5 @@
+> **Archived note:** Active development moved into [invaria v1.1.0](https://github.com/zuhalsicim/invaria) (`physics.jbeam_2000hz_stability`) and [physdeck v1.1.0](https://github.com/zuhalsicim/physdeck) (2000 Hz wheel suspension and `.jbeam` trace inspector).
+
 # beamng-jbeam-stability-verifier
 
 A standalone Python and NumPy verifier for BeamNG JBeam node-beam structures and steering force-feedback (FFB) telemetry.
